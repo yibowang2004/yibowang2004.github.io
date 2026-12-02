@@ -63,6 +63,20 @@
           "src": "gallery/photos/0f495d683ff12fd6ffc7b9e7.jpg"
         }
       ]
+    },
+    {
+      "id": "TR-50-Goreme",
+      "regionId": "TR-50",
+      "name": "Göreme",
+      "center": [
+        34.8288,
+        38.643
+      ],
+      "photos": [
+        {
+          "src": "gallery/photos/86af944cacad397e748997e9.jpg"
+        }
+      ]
     }
   ]
 }
