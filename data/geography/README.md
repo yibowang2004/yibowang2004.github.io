@@ -2,9 +2,13 @@
 
 The globe uses Natural Earth 1:10m Admin 0 Countries and Admin 1 States and Provinces, version 5.1.1. The [country boundaries](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) and [regional boundaries](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) are in the [public domain](https://www.naturalearthdata.com/about/terms-of-use/).
 
+For China's boundary, the gallery uses Natural Earth's [China point-of-view polygons, version 5.1.1](https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries_chn.zip) (archive SHA-256 `16e7589083527d01208b9f645fc8643c767170258e9d13b59d37bc5a1f6a8758`). This is a cartographic choice for the gallery. Natural Earth describes how its alternative boundaries are constructed in its [disputed boundaries policy](https://www.naturalearthdata.com/about/disputed-boundaries-policy/).
+
+At world scale, selecting Taiwan focuses China. At regional scale, Taiwan and Penghu share the `CN-TW` album and Kinmen is part of Fujian (`CN-FJ`). Tibet (`CN-XZ`) includes the areas on the China side of the source's Himalayan boundary with India and Bhutan. The boundary cuts across the source's default Arunachal Pradesh polygon, so Tawang and Itanagar select Tibet while Pasighat selects the remaining Indian region. The same border is used on both sides. The mapped Diaoyu islets are grouped with Taiwan and the mapped Paracel and Spratly land polygons with Hainan. Small islands are generalized at this map scale.
+
 - `countries.json` contains the country and territory outlines.
 - `regions/<country ID>.json` contains the detailed geometry for that map unit.
-- `index.json` lists the names, IDs and interior focus points for all 256 map units and 4,579 selectable regions. Each `center` is a longitude, latitude pair in degrees. Each feature's `id` matches its catalog entry.
+- `index.json` lists the names, IDs and interior focus points for the map units and selectable regions. Each `center` is a longitude, latitude pair in degrees. Each feature's `id` matches its catalog entry.
 
 Regional IDs normally use the source's ISO 3166-2 field, such as `CN-AH` or `US-CA`. Where that field is missing, provisional or ambiguous, the catalog uses the source's Natural Earth identifier. Use the IDs in the catalog when creating albums.
 

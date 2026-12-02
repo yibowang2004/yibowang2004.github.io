@@ -18,9 +18,13 @@ async function readJSON(url, options) {
   return response.json();
 }
 
+function readGeography(layer) {
+  return readJSON('data/geography/' + layer + '.json?v=china-pov-1');
+}
+
 function loadRegions(id) {
   if (!geometries.has(id)) {
-    geometries.set(id, readJSON('data/geography/regions/' + encodeURIComponent(id) + '.json')
+    geometries.set(id, readGeography('regions/' + encodeURIComponent(id))
       .catch(error => { geometries.delete(id); throw error; }));
   }
   return geometries.get(id);
@@ -152,7 +156,7 @@ byId('gallery-unvisit').onclick = () => {
 async function startGallery() {
   try {
     const [index, manifest] = await Promise.all([
-      readJSON('data/geography/index.json'), readJSON('gallery/places.json', { cache: 'no-store' })
+      readGeography('index'), readJSON('gallery/places.json', { cache: 'no-store' })
     ]);
     for (const country of index.countries) {
       countries.set(country.id, country);
@@ -170,7 +174,7 @@ async function startGallery() {
     }
     try {
       const [{ createGlobe }, boundaries] = await Promise.all([
-        import('./globe.js?v=318ab52022'), readJSON('data/geography/countries.json')
+        import('./globe.js?v=54eeeb5a1a'), readGeography('countries')
       ]);
       globe = createGlobe(byId('gallery-globe'), {
         countries: boundaries, index, loadRegions, visited: visitedPlaces(),

@@ -201,16 +201,20 @@ export function createGlobe(canvas, { countries, index, loadRegions, visited = [
     const box = canvas.getBoundingClientRect();
     return [event.clientX - box.left, event.clientY - box.top];
   }
+  function placeLabel({ name, countryId }) {
+    const country = countriesById.get(countryId)?.name;
+    return country && country !== name ? name + ', ' + country : name;
+  }
   function hitAt([x, y]) {
     let nearest, distance = 7;
     for (const pin of pins) {
       const d = Math.hypot(x - pin.x, y - pin.y);
       if (d <= distance) { nearest = pin; distance = d; }
     }
-    if (nearest) return { pin: nearest, name: nearest.region.name };
+    if (nearest) return { pin: nearest, name: placeLabel(nearest.region) };
     for (let i = hits.length - 1; i >= 0; i--) {
       const hit = hits[i];
-      if (ctx.isPointInPath(hit.shape, x * dpr, y * dpr)) return { ...hit, name: hit.feature.properties.name };
+      if (ctx.isPointInPath(hit.shape, x * dpr, y * dpr)) return { ...hit, name: placeLabel(hit.feature.properties) };
     }
     return null;
   }
