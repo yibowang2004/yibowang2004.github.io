@@ -8,9 +8,10 @@
   <title>Yibo Wang | Statistics</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=20261126">
   <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=20261126">
-  <link rel="stylesheet" href="styles/site.css?v=eb85c3c26b">
+  <link rel="stylesheet" href="styles/site.css?v=a9b4daa427">
   <link rel="stylesheet" href="styles/gallery.css?v=557639a5a2">
   <script src="scripts/contact.js" defer></script>
+  <script src="scripts/reveal.js?v=1ecc8ec795" defer></script>
   <script type="module" src="scripts/gallery.js?v=c629418237"></script>
 </head>
 <body>
@@ -28,7 +29,7 @@
   </header>
   <main class="page" id="main">
     <section class="profile" id="about" aria-labelledby="profile-name">
-      <header class="profile-heading">
+      <header class="profile-heading" data-reveal>
         <h1 id="profile-name">Yibo Wang <span class="name-zh" lang="zh-Hans">(王一博)</span></h1>
         <div class="profile-links">
           <a class="profile-icon" href="https://scholar.google.com/citations?user=ifxVc-gAAAAJ&amp;hl=zh-CN" aria-label="Google Scholar" title="Google Scholar">
@@ -54,7 +55,7 @@
         </div>
         <img class="profile-photo" src="images/yibo-wang.jpg" alt="Portrait of Yibo Wang" width="1282" height="960" decoding="async">
       </header>
-      <div class="biography">
+      <div class="biography" data-reveal>
         <h2>About me</h2>
         <p>I’m a PhD student in Statistics in the
           <a href="https://saasweb.hku.hk/">Department of Statistics and Actuarial Science</a> at the
@@ -70,8 +71,8 @@
       </div>
     </section>
     <section class="research-section" id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research</h2>
-      <article class="publication" aria-labelledby="probit-title">
+      <h2 id="research-title" data-reveal>Research</h2>
+      <article class="publication" aria-labelledby="probit-title" data-reveal>
         <div class="publication-meta"><time datetime="2026">2026</time><span>Preprint</span></div>
         <div class="publication-body">
           <h3 id="probit-title"><a href="https://arxiv.org/abs/2611.19522">Scalable composite likelihood inference for directed probit networks</a></h3>
@@ -82,7 +83,7 @@
           </div>
         </div>
       </article>
-      <article class="publication" aria-labelledby="correlation-title">
+      <article class="publication" aria-labelledby="correlation-title" data-reveal>
         <div class="publication-meta"><time datetime="2025">2025</time><span>Preprint</span></div>
         <div class="publication-body">
           <h3 id="correlation-title"><a href="https://arxiv.org/abs/2509.01774">Generalized Correlation Regression for Disentangling Dependence in Clustered Data</a></h3>
@@ -95,21 +96,21 @@
       </article>
     </section>
     <section class="teaching-section" id="teaching" aria-labelledby="teaching-title">
-      <h2 id="teaching-title">Teaching</h2>
+      <h2 id="teaching-title" data-reveal>Teaching</h2>
       <div class="teaching-grid">
-        <article class="teaching-entry" aria-labelledby="marketing-title">
+        <article class="teaching-entry" aria-labelledby="marketing-title" data-reveal>
           <h3 id="marketing-title">STAT8019 - Marketing Analytics</h3>
           <p class="teaching-meta">HKU - <time datetime="2026">Fall 2026</time></p>
         </article>
-        <article class="teaching-entry" aria-labelledby="software-title">
+        <article class="teaching-entry" aria-labelledby="software-title" data-reveal>
           <h3 id="software-title">STAT3002 - Applied Statistical Software</h3>
           <p class="teaching-meta">USTC - <time datetime="2025">Spring 2025</time></p>
         </article>
       </div>
     </section>
     <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
-      <h2 id="gallery-title">Gallery</h2>
-      <p id="gallery-map-help">Drag to rotate. Zoom in and select a region to open its photo album.</p>
+      <h2 id="gallery-title" data-reveal>Gallery</h2>
+      <p id="gallery-map-help" data-reveal>Drag to rotate. Zoom in and select a region to open its photo album.</p>
       <div class="gallery-map">
         <div class="gallery-stage">
           <canvas id="gallery-globe" tabindex="0" aria-label="Interactive travel globe" aria-describedby="gallery-map-help globe-keyboard-help">
@@ -159,8 +160,8 @@
       </dialog>
     </section>
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <p class="contact-email" id="contact-email"><a href="#contact-email" data-contact-link data-contact-text>yibo.wang [at] connect.hku.hk</a> — for research questions, interesting ideas, or just a hello&nbsp;:)</p>
+      <h2 id="contact-title" data-reveal>Contact</h2>
+      <p class="contact-email" id="contact-email" data-reveal><a href="#contact-email" data-contact-link data-contact-text>yibo.wang [at] connect.hku.hk</a> — for research questions, interesting ideas, or just a hello&nbsp;:)</p>
     </section>
   </main>
 </body>
