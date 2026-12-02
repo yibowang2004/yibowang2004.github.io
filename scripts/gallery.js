@@ -31,29 +31,54 @@ function showError(message) {
   byId('gallery-error').hidden = false;
 }
 
+function placeInfo(id) {
+  const visit = visits.get(id);
+  if (!visit?.regionId) return regions.get(id);
+  const parent = regions.get(visit.regionId);
+  if (parent) return { ...visit, countryId: parent.countryId };
+}
+
+function visitedPlaces() {
+  return Array.from(visits.keys(), placeInfo).filter(Boolean);
+}
+
 function openAlbum(id) {
-  const region = regions.get(id);
-  if (!region) return;
+  if (!placeInfo(id)) return;
   selected = id;
   renderAlbum();
-  album.showModal();
+  if (album.open) byId('album-close').focus();
+  else album.showModal();
 }
 
 function renderVisits(manifest) {
+  const previous = placeInfo(selected);
   visits = new Map(manifest.places.map(place => [place.id, place]));
-  globe?.setVisited(visits.keys());
+  globe?.setVisited(visitedPlaces());
   byId('map-key').hidden = visits.size === 0;
+  if (previous?.regionId && !visits.has(selected)) selected = previous.regionId;
   if (selected) renderAlbum();
 }
 
 function renderAlbum() {
-  const region = regions.get(selected);
+  const region = placeInfo(selected);
   const photos = visits.get(selected)?.photos ?? [];
-  byId('album-country').textContent = countries.get(region.country).name;
+  const country = countries.get(region.countryId).name;
+  byId('album-country').textContent = region.regionId ? regions.get(region.regionId).name + ', ' + country : country;
   byId('album-name').textContent = region.name;
+  const cityAlbums = byId('album-cities');
+  cityAlbums.replaceChildren();
+  for (const city of visits.values()) {
+    if (city.regionId !== selected) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    const count = city.photos.length;
+    button.textContent = city.name + ' (' + count + (count === 1 ? ' photograph)' : ' photographs)');
+    button.addEventListener('click', () => openAlbum(city.id));
+    cityAlbums.append(button);
+  }
   byId('album-status').textContent = photos.length
     ? photos.length + (photos.length === 1 ? ' photograph' : ' photographs')
-    : 'No photographs from this region yet.';
+    : cityAlbums.childElementCount ? 'City albums' : 'No photographs from this place yet.';
   const grid = byId('album-photos');
   grid.replaceChildren();
   photos.forEach((photo, i) => {
@@ -79,7 +104,7 @@ function showPhoto(i) {
   const photos = visits.get(selected).photos;
   photoIndex = i;
   byId('photo-full').src = photos[i].src;
-  byId('photo-full').alt = photos[i].caption || 'Photograph from ' + regions.get(selected).name;
+  byId('photo-full').alt = photos[i].caption || 'Photograph from ' + placeInfo(selected).name;
   byId('photo-caption').textContent = photos[i].caption || '';
   byId('photo-count').textContent = (i + 1) + ' / ' + photos.length;
   byId('photo-prev').disabled = i === 0;
@@ -121,7 +146,7 @@ async function editVisit(action) {
 
 editor.addEventListener('submit', event => { event.preventDefault(); editVisit('visit'); });
 byId('gallery-unvisit').onclick = () => {
-  if (window.confirm('Remove ' + regions.get(selected).name + ' from visited places? The photo files will stay on disk.')) editVisit('unvisit');
+  if (window.confirm('Remove ' + placeInfo(selected).name + ' from visited places? The photo files will stay on disk.')) editVisit('unvisit');
 };
 
 async function startGallery() {
@@ -131,7 +156,7 @@ async function startGallery() {
     ]);
     for (const country of index.countries) {
       countries.set(country.id, country);
-      for (const region of country.regions) regions.set(region.id, { ...region, country: country.id });
+      for (const region of country.regions) regions.set(region.id, { ...region, countryId: country.id });
     }
     renderVisits(manifest);
 
@@ -145,10 +170,10 @@ async function startGallery() {
     }
     try {
       const [{ createGlobe }, boundaries] = await Promise.all([
-        import('./globe.js'), readJSON('data/geography/countries.json')
+        import('./globe.js?v=318ab52022'), readJSON('data/geography/countries.json')
       ]);
       globe = createGlobe(byId('gallery-globe'), {
-        countries: boundaries, index, loadRegions, visited: visits.keys(),
+        countries: boundaries, index, loadRegions, visited: visitedPlaces(),
         onSelect: feature => openAlbum(feature.id),
         onChange: ({zoom, minZoom, maxZoom}) => {
           byId('map-minus').disabled = zoom <= minZoom;

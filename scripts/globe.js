@@ -52,7 +52,8 @@ export function createGlobe(canvas, { countries, index, loadRegions, visited = [
   const failures = new Map();
   const pointers = new Map();
   const controller = new AbortController();
-  let marked = new Set(visited);
+  const visitedPlaces = new Map();
+  const marked = new Set();
   let center = [...START], zoom = 1, width = 0, height = 0, dpr = 1;
   let selected = '', frame = 0, loadTimer = 0, destroyed = false, lastZoom = 0;
   let visibleCountries = [], hits = [], pins = [], pointerStart, priorGesture, hovered, dragged;
@@ -60,6 +61,18 @@ export function createGlobe(canvas, { countries, index, loadRegions, visited = [
 
   function queueDraw() {
     if (!destroyed && !frame) frame = requestAnimationFrame(draw);
+  }
+
+  function setVisited(places) {
+    visitedPlaces.clear();
+    marked.clear();
+    for (const place of places) {
+      const region = typeof place === 'string' ? regionsById.get(place) : place;
+      if (!region) continue;
+      visitedPlaces.set(region.id, region);
+      marked.add(region.regionId || region.id);
+    }
+    queueDraw();
   }
 
   function ensureRegions(countryId) {
@@ -157,12 +170,11 @@ export function createGlobe(canvas, { countries, index, loadRegions, visited = [
       }
       if (outline) { ctx.strokeStyle = colors.selected; ctx.lineWidth = 1.7; ctx.stroke(outline); }
     }
-    for (const id of marked) {
-      const region = regionsById.get(id);
-      if (!region || geoDistance(center, region.center) > Math.PI / 2 - .01) continue;
+    for (const region of visitedPlaces.values()) {
+      if (geoDistance(center, region.center) > Math.PI / 2 - .01) continue;
       const [x, y] = projection(region.center);
       if (x < -8 || y < -8 || x > width + 8 || y > height + 8) continue;
-      ctx.beginPath(); ctx.arc(x, y, id === selected ? 4.5 : 3.5, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.arc(x, y, region.id === selected ? 4.5 : 3.5, 0, Math.PI * 2);
       ctx.fillStyle = colors.pin; ctx.fill(); ctx.strokeStyle = '#faf7f8'; ctx.lineWidth = 1.5; ctx.stroke();
       nextPins.push({ x, y, region });
     }
@@ -190,7 +202,12 @@ export function createGlobe(canvas, { countries, index, loadRegions, visited = [
     return [event.clientX - box.left, event.clientY - box.top];
   }
   function hitAt([x, y]) {
-    for (const pin of pins) if (Math.hypot(x - pin.x, y - pin.y) <= 7) return { pin, name: pin.region.name };
+    let nearest, distance = 7;
+    for (const pin of pins) {
+      const d = Math.hypot(x - pin.x, y - pin.y);
+      if (d <= distance) { nearest = pin; distance = d; }
+    }
+    if (nearest) return { pin: nearest, name: nearest.region.name };
     for (let i = hits.length - 1; i >= 0; i--) {
       const hit = hits[i];
       if (ctx.isPointInPath(hit.shape, x * dpr, y * dpr)) return { ...hit, name: hit.feature.properties.name };
@@ -213,10 +230,16 @@ export function createGlobe(canvas, { countries, index, loadRegions, visited = [
     ensureRegions(id);
   }
   function focusRegion(id) {
-    const region = regionsById.get(id);
+    const region = visitedPlaces.get(id) || regionsById.get(id);
     if (!region) return;
     const revision = ++focusRevision;
     selected = id; hovered = null; center = [...region.center]; zoom = Math.max(DETAIL_ZOOM * 2, zoom); queueDraw();
+    if (region.regionId) {
+      // A city pin has coordinates but no boundary polygon to fit.
+      zoom = Math.max(zoom, 60);
+      ensureRegions(region.countryId);
+      return;
+    }
     ensureRegions(region.countryId).then(entries => {
       if (destroyed || focusRevision !== revision) return;
       const geometry = entries.find(entry => entry.feature.id === id);
@@ -312,10 +335,9 @@ export function createGlobe(canvas, { countries, index, loadRegions, visited = [
     }
     event.preventDefault();
   });
-  const observer = new ResizeObserver(queueDraw); observer.observe(canvas); queueDraw();
+  const observer = new ResizeObserver(queueDraw); observer.observe(canvas); setVisited(visited);
   return {
-    zoomBy, reset, focusCountry, focusRegion,
-    setVisited(ids) { marked = new Set(ids); queueDraw(); },
+    zoomBy, reset, focusCountry, focusRegion, setVisited,
     destroy() { destroyed = true; controller.abort(); observer.disconnect(); cancelAnimationFrame(frame); clearTimeout(loadTimer); },
   };
 }

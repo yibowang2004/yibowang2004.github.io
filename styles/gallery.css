@@ -46,6 +46,7 @@
 #album-country { margin: 0 0 .2rem; font-size: .9rem; }
 #album-name { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; }
 #album-status { margin: .85rem 0 0; }
+#album-cities:not(:empty) { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
 #album-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: 1rem; }
 #album-photos:empty { display: none; }
 #album-photos button { padding: 0; border: 0; background: transparent; }

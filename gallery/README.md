@@ -22,3 +22,5 @@ python3 tools/gallery-editor/edit.py remove REGION_ID
 ```
 
 Region IDs come from `data/geography/index.json`. Image paths in the manifest are relative to the site root. The editor saves the selected photo files as supplied.
+
+City albums also appear in their province's album. To add a city, create a place in `gallery/places.json` with a unique `id`, its province's `regionId`, an English `name`, a `center` in [longitude, latitude] order, and an empty `photos` array. You can then open its pin in the editor or use its ID with the commands above. The globe marks its province as visited and places the pin at the city's coordinates.

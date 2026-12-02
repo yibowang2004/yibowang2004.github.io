@@ -22,10 +22,16 @@ CATALOG = ROOT / "data" / "geography" / "index.json"
 MAX_UPLOAD = 48 * 1024 * 1024
 
 
-def regions():
+def locations(manifest):
+    countries_by_region = {}
     for country in json.loads(CATALOG.read_text(encoding="utf-8"))["countries"]:
         for region in country["regions"]:
+            countries_by_region[region["id"]] = country["name"]
             yield region["id"], region["name"], country["name"]
+    for place in manifest["places"]:
+        country_name = countries_by_region.get(place.get("regionId"))
+        if country_name:
+            yield place["id"], place["name"], country_name
 
 
 def read_manifest():
@@ -73,8 +79,6 @@ def image_path(data):
 
 
 def change_visit(region_id, photos=(), caption="", remove=False):
-    if not any(key == region_id for key, _, _ in regions()):
-        raise ValueError("Unknown region. Use the globe or the find command to select a region.")
     if caption and not photos:
         raise ValueError("Add a photo to save a caption.")
     if len(caption) > 2000:
@@ -83,6 +87,8 @@ def change_visit(region_id, photos=(), caption="", remove=False):
     assets = [(image_path(data), data) for data in photos]
     with gallery_lock():
         manifest = read_manifest()
+        if not any(key == region_id for key, _, _ in locations(manifest)):
+            raise ValueError("Unknown place. Use the globe or the find command to select a place.")
         places = manifest["places"]
         place = next((item for item in places if item["id"] == region_id), None)
         if remove:
@@ -193,7 +199,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     serve = commands.add_parser("serve", help="start the local gallery editor")
     serve.add_argument("--port", type=int, default=4174)
-    find = commands.add_parser("find", help="search for a region by name, country or ID")
+    find = commands.add_parser("find", help="search for a region or city album by name, country or ID")
     find.add_argument("query")
     add = commands.add_parser("add", help="mark a visit and optionally copy photos into the gallery")
     add.add_argument("id", help="region ID printed by find")
@@ -210,7 +216,7 @@ def main():
             except KeyboardInterrupt:
                 pass
     elif args.command == "find":
-        for key, name, country in regions():
+        for key, name, country in locations(read_manifest()):
             if args.query.casefold() in f"{key} {name} {country}".casefold():
                 print(f"{key}\t{name}\t{country}")
     elif args.command == "add":

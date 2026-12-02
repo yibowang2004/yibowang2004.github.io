@@ -7,7 +7,13 @@
           "src": "gallery/photos/58a7eba58ca5c3d77e4312fd.jpg"
         },
         {
-          "src": "gallery/photos/e6099df4e7abfd3caa49a28e.jpg"
+          "src": "gallery/photos/525a6adb2016900243a07de1.jpg"
+        },
+        {
+          "src": "gallery/photos/0ef33d414c03c45b6b04a50c.jpg"
+        },
+        {
+          "src": "gallery/photos/37461e30ad378b8b7a89676d.jpg"
         },
         {
           "src": "gallery/photos/3dcd1e7d434e8ad028047c4c.jpg"
@@ -16,31 +22,45 @@
           "src": "gallery/photos/1b1f716d832f10b3d9c4da0f.jpg"
         },
         {
-          "src": "gallery/photos/0ef33d414c03c45b6b04a50c.jpg"
-        },
-        {
           "src": "gallery/photos/392c7471c4643ac42593f986.jpg"
-        },
-        {
-          "src": "gallery/photos/9a15ba54ebfa4f4d911560bb.jpg"
         },
         {
           "src": "gallery/photos/8bee920c85a25e4b684b887a.jpg"
         },
         {
-          "src": "gallery/photos/37461e30ad378b8b7a89676d.jpg"
+          "src": "gallery/photos/e6099df4e7abfd3caa49a28e.jpg"
         },
         {
-          "src": "gallery/photos/525a6adb2016900243a07de1.jpg"
+          "src": "gallery/photos/9a15ba54ebfa4f4d911560bb.jpg"
+        },
+        {
+          "src": "gallery/photos/d8148b3b54c3e54a9fa74e11.jpg"
         },
         {
           "src": "gallery/photos/c4a64cbb75cf89990a996a55.jpg"
         },
         {
           "src": "gallery/photos/93392a42f14859774701c631.jpg"
+        }
+      ]
+    },
+    {
+      "id": "CN-GD-Shenzhen",
+      "regionId": "CN-GD",
+      "name": "Shenzhen",
+      "center": [
+        114.06,
+        22.55
+      ],
+      "photos": [
+        {
+          "src": "gallery/photos/d03cfde3df7605f370a7c74c.jpg"
         },
         {
-          "src": "gallery/photos/d8148b3b54c3e54a9fa74e11.jpg"
+          "src": "gallery/photos/c6ca937b5f6a02145c8a8d5f.jpg"
+        },
+        {
+          "src": "gallery/photos/0f495d683ff12fd6ffc7b9e7.jpg"
         }
       ]
     }
