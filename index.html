@@ -9,7 +9,9 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=20261126">
   <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=20261126">
   <link rel="stylesheet" href="styles/site.css?v=eb85c3c26b">
+  <link rel="stylesheet" href="styles/gallery.css">
   <script src="scripts/contact.js" defer></script>
+  <script type="module" src="scripts/gallery.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,6 +22,7 @@
         <a href="#about">Home</a>
         <a href="#research">Research</a>
         <a href="#teaching">Teaching</a>
+        <a href="#gallery">Gallery</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -104,6 +107,56 @@
           <p class="teaching-meta">USTC - <time datetime="2025">Spring 2025</time></p>
         </article>
       </div>
+    </section>
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Gallery</h2>
+      <p id="gallery-map-help">Drag to rotate. Zoom in and select a region to open its photo album.</p>
+      <div class="gallery-map">
+        <div class="gallery-stage">
+          <canvas id="gallery-globe" tabindex="0" aria-label="Interactive travel globe" aria-describedby="gallery-map-help globe-keyboard-help">
+            Enable JavaScript to explore the globe.
+          </canvas>
+          <span id="globe-keyboard-help" class="gallery-sr-only">Use arrow keys to rotate, plus and minus to zoom, and Enter to select the region at the center.</span>
+        </div>
+        <div class="map-foot">
+          <span class="map-key" id="map-key" hidden>Visited</span>
+          <div class="map-controls" role="group" aria-label="Globe controls">
+            <button type="button" id="map-minus" aria-label="Zoom out" disabled>−</button>
+            <button type="button" id="map-plus" aria-label="Zoom in" disabled>+</button>
+            <button type="button" id="map-reset" disabled>Reset view</button>
+          </div>
+          <a class="map-source" href="https://www.naturalearthdata.com/">Natural Earth</a>
+        </div>
+      </div>
+      <p id="gallery-error" role="status" hidden></p>
+      <noscript>Enable JavaScript to explore the globe and photo albums.</noscript>
+      <dialog id="region-album" aria-labelledby="album-name">
+        <div class="album-header">
+          <div><p id="album-country"></p><h3 id="album-name"></h3></div>
+          <button id="album-close" type="button" autofocus>Close</button>
+        </div>
+        <p id="album-status"></p>
+        <div id="album-photos"></div>
+        <form id="gallery-editor" hidden>
+          <h4>Edit this place</h4>
+          <label>Photographs <input name="photos" type="file" multiple accept="image/jpeg,image/png,image/webp"></label>
+          <label>Caption (optional) <input name="caption" type="text"></label>
+          <div class="editor-actions">
+            <button type="submit">Save visit</button>
+            <button type="button" id="gallery-unvisit" hidden>Remove visit</button>
+          </div>
+          <p id="editor-status" role="status"></p>
+        </form>
+      </dialog>
+      <dialog id="gallery-viewer" aria-label="Photo viewer">
+        <div class="photo-controls">
+          <button id="photo-prev" type="button">Previous</button>
+          <span id="photo-count"></span>
+          <button id="photo-next" type="button">Next</button>
+          <button id="photo-close" type="button" autofocus>Close</button>
+        </div>
+        <figure><img id="photo-full" alt=""><figcaption id="photo-caption"></figcaption></figure>
+      </dialog>
     </section>
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
